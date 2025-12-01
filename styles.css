@@ -1,0 +1,456 @@
+/* =========================================================
+   PALETA DE COLORES DE IMPORTA (variables reutilizables)
+   ========================================================= */
+   :root{
+    --primario1: #00ead1;
+    --primario1-rgba: 0, 234, 209;
+
+    --primario2: #9a3247;
+    --primario2-rgba: 154, 50, 71;
+
+    --secundario-oscuro: #023c40;
+    --secundario-oscuro-rgba: 2, 60, 64;
+
+    --secundario-claro: #ffbf46;
+    --secundario-claro-rgba: 255, 191, 70;
+}
+
+@font-face {
+    font-family: 'Reross Quadratic';
+    src: url('fonts/Reross-Quadratic-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+body {
+    font-family: 'Reross Quadratic', Arial, Helvetica, sans-serif;
+    background-color: #dbe4e6;
+    color: #2d2d2d;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL 
+   ========================================================= */
+
+#contenedor {
+    width: 100%;
+    max-width: 1200px;
+    margin: 15px auto;
+    background-color: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+    border: 1px solid rgba(0,0,0,0.04);
+
+    opacity: 0;
+    transform: translateY(15px);
+    animation: fadeUp 0.7s ease-out forwards;
+}
+
+
+/* =========================================================
+   Keyframes para la animacion del contenedor
+   ========================================================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   HEADER 
+   ========================================================= */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 28px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
+
+    background: linear-gradient(
+        90deg,
+        rgba(var(--primario1-rgba),0.20) 0%,
+        rgba(var(--primario2-rgba),0.15) 60%,
+        rgba(var(--secundario-claro-rgba),0.20) 100%
+    );
+
+    backdrop-filter: blur(40px);
+    border-bottom: 1px solid rgba(0,0,0,0.20);
+}
+
+.logo img {
+    height: 70px;
+}
+
+/* =========================================================
+   NAV
+   ========================================================= */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+}
+
+nav a {
+    padding: 8px 18px;
+    background-color: rgba(255,255,255, 0.30);
+    border-radius: 10px;
+    border: 1px solid rgba(0,0,0,0.10);
+
+    color: var(--secundario-oscuro);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.25s ease, transform 0.2s ease;
+}
+
+nav a:hover {
+    background-color: rgba(var(--primario1-rgba), 0.25);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   BANNER
+   ========================================================= */
+
+.banner img {
+    width: 100%;
+    height: 550px;
+    display: block;
+    opacity: 80%;
+}
+
+
+/* =========================================================
+   TRES COLUMNAS (Index)
+   ========================================================= */
+.columnas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 250px;
+    gap: 32px;
+    padding: 40px;
+    padding-bottom: 100px;
+    padding-top: 100px;
+}
+
+/* Títulos de sección */
+.columna h2 {
+    margin-bottom: 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--secundario-oscuro);
+}
+
+.columna img {
+    height: 180px;
+    width: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+}
+
+.ajuste-paragraph{
+    margin-top: 34px;
+}
+
+/* =========================================================
+   PUBLICIDAD (columna derecha - Index)
+   ========================================================= */
+.publicidad {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    justify-content: center;
+    gap: 50px;
+    background-color: rgba(var(--secundario-oscuro-rgba), 0.05);
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+}
+
+.publicidad img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.10);
+}
+
+/* =========================================================
+   BLOQUE DE INFORMACIÓN (Productos)
+   ========================================================= */
+.bloque-info {
+    display: flex;
+    gap: 50px;
+    padding: 50px;
+    align-items: center;
+}
+
+.imagen-grande {
+    width: 50%;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+}
+
+.texto-grande h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+    margin-right: 30px;
+    text-justify: center;
+    color: var(--secundario-oscuro);
+}
+
+.texto-grande p{
+    font-size: 16px;
+    margin-bottom: 30px;
+    margin-right: 30px;
+    text-justify: center;
+    color: var(--secundario-oscuro);
+}
+
+
+/* =========================================================
+   PASTILLAS (Productos)
+   ========================================================= */
+.pastillas-titulo {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.pastillas-titulo h2 {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--secundario-oscuro);
+}
+
+.pastillas {
+    display: flex;
+    gap: 20px;
+    padding: 20px 20px 20px;
+    justify-content: space-between;
+}
+
+.pastilla {
+    flex: 1;
+}
+
+/* =========================================================
+   Animacion para las pastillas y publicidad
+   ========================================================= 
+
+   Transición suave*/
+.pastilla,
+.publicidad {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+
+/* Hover */
+.pastilla:hover,
+.publicidad:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(0,0,0,0.16);
+}
+
+.pastilla img {
+    height: 200px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+    margin-bottom: 12px;
+}
+
+.pastilla h3 {
+    font-size: 22px;
+    color: var(--secundario-oscuro);
+    margin-bottom: 8px;
+}
+
+.pastilla p {
+    font-size: 16px;
+    color: var(--secundario-oscuro);
+}
+
+/* =========================================================
+   PAGINA EN CONSTRUCCION (Nosotros y contacto)
+   ========================================================= */
+.construyendo {
+    padding-top: 200px;
+    padding-bottom: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;       
+}
+
+.construyendo h1{
+    text-align: center;
+    font-size: 50px;
+    color: var(--primario2);
+}
+
+.construyendo p{
+    margin-top: 30px;
+    padding-left: 40px;
+    padding-right: 40px;
+    text-align: center;
+    font-size: 20px;
+    color: var(--secundario-oscuro);
+}
+
+.construyendo img{
+    width: 70%;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.10);
+    margin-top: 70px;
+}
+
+
+/* =========================================================
+   FOOTER 
+   ========================================================= */
+footer {
+    padding: 60px;
+    font-size: 13px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(var(--primario1-rgba), 0.18) 0%,
+        rgba(var(--primario2-rgba), 0.18) 40%,
+        rgba(var(--secundario-claro-rgba), 0.35) 100%
+    );
+
+    border-top: 1px solid rgba(0,0,0,0.05);
+
+    display: flex;                    
+    justify-content: space-between;    
+    align-items: center;               
+}
+
+footer-left {
+    margin-bottom: 6px;
+    opacity: 0.85;
+    font-weight: 500;
+    text-align: left;
+}
+
+/* =========================================================
+   Redes Sociales (Footer)
+   ========================================================= */
+.redes {
+    justify-content: right;
+}
+
+.redes a {
+    text-decoration: none;
+    filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.25));
+}
+
+.redes img {
+    width: 30px;
+    height: 30px;
+    margin: 0 12px;
+    transition: transform 0.3s ease;
+}
+
+.redes a:hover img {
+    transform: scale(1.25);
+}
+
+/* Filtros por color (para Iconoc de Redes Sociales) */
+.filter-primario1 {
+    filter: invert(84%) sepia(21%) saturate(7480%) hue-rotate(125deg)
+            brightness(107%) contrast(101%);
+}
+
+.filter-primario2 {
+    filter: invert(27%) sepia(36%) saturate(1538%) hue-rotate(324deg)
+            brightness(90%) contrast(89%);
+}
+
+.filter-secundario-oscuro {
+    filter: invert(14%) sepia(14%) saturate(2405%) hue-rotate(138deg)
+            brightness(90%) contrast(87%);
+}
+
+.filter-secundario-claro {
+    filter: invert(78%) sepia(33%) saturate(1134%) hue-rotate(329deg)
+            brightness(103%) contrast(102%);
+}
+
+/* ============================
+   SLIDER para imagenes Index (Diseños con historia)
+   ============================ */
+.slider {
+    width: 100%;
+    margin-bottom: 15px; 
+}
+
+.slider input {
+    display: none;
+}
+
+.slider .slides {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.slider .slide {
+    display: none;
+    opacity: 0;
+}
+
+.slider .slide img {
+    width: auto;
+    height: 180px;
+    border-radius: 10px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* Mostrar el slide activo */
+#hist1:checked ~ .slides .slide:nth-child(1),
+#hist2:checked ~ .slides .slide:nth-child(2),
+#hist3:checked ~ .slides .slide:nth-child(3) {
+    display: block;
+    opacity: 1;
+}
+
+/* Controles (puntitos) */
+.slider .slider-controls {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.slider .slider-controls label {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Punto activo */
+#hist1:checked ~ .slider-controls label:nth-child(1),
+#hist2:checked ~ .slider-controls label:nth-child(2),
+#hist3:checked ~ .slider-controls label:nth-child(3) {
+    background-color: var(--secundario-oscuro);
+    transform: scale(1.2);
+}

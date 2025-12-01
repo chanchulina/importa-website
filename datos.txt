@@ -1,0 +1,8 @@
+Carrera: Diseño Multimedial
+Materia: Lógica de Programación
+Cuatrimestre: Segundo
+Año: 2025
+Comisión: DMNC1V
+Nombre y apellido: María Ignacia Strobel Balaga
+Instancia de evaluación: Trabajo Práctico 2
+Docente: Carlos Ferrer
